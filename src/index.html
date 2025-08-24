@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Conversation Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>AI Conversation Manager</h1>
+            <button id="new-conversation-btn" class="btn btn-primary">+ New Conversation</button>
+        </header>
+
+        <main class="app-main">
+            <aside class="sidebar">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search conversations..." class="search-input">
+                </div>
+                
+                <div class="filter-container">
+                    <select id="platform-filter" class="filter-select">
+                        <option value="">All Platforms</option>
+                        <option value="ChatGPT">ChatGPT</option>
+                        <option value="Gemini">Google Gemini</option>
+                        <option value="Claude">Claude</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="conversations-list" id="conversations-list">
+                </div>
+            </aside>
+
+            <section class="content-area">
+                <div id="welcome-screen" class="welcome-screen">
+                    <h2>Welcome to AI Conversation Manager</h2>
+                    <p>Select a conversation from the sidebar or create a new one to get started.</p>
+                    <p>You can import existing conversations from ChatGPT, Gemini, Claude, and other AI platforms.</p>
+                </div>
+
+                <div id="conversation-editor" class="conversation-editor" style="display: none;">
+                    <div class="editor-header">
+                        <input type="text" id="conversation-title" class="title-input" placeholder="Conversation title...">
+                        <div class="editor-controls">
+                            <select id="conversation-platform" class="platform-select">
+                                <option value="ChatGPT">ChatGPT</option>
+                                <option value="Gemini">Google Gemini</option>
+                                <option value="Claude">Claude</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <input type="text" id="conversation-tags" class="tags-input" placeholder="Tags (comma-separated)">
+                            <button id="save-conversation-btn" class="btn btn-success">Save</button>
+                            <button id="delete-conversation-btn" class="btn btn-danger">Delete</button>
+                        </div>
+                    </div>
+                    <textarea id="conversation-content" class="content-textarea" placeholder="Paste your conversation content here..."></textarea>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="loading" class="loading" style="display: none;">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

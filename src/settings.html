@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - AI Conversation Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .settings-container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .settings-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .settings-header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .settings-header p {
+            color: #cccccc;
+            font-size: 14px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #ffffff;
+            border-bottom: 1px solid #404040;
+            padding-bottom: 8px;
+        }
+
+        .api-key-item {
+            background-color: #2a2a2a;
+            border: 1px solid #404040;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .api-key-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .platform-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .platform-status {
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background-color: #404040;
+            color: #cccccc;
+        }
+
+        .platform-status.has-key {
+            background-color: #28a745;
+            color: #ffffff;
+        }
+
+        .api-key-input-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .api-key-input {
+            flex: 1;
+            padding: 8px 12px;
+            background-color: #3a3a3a;
+            border: 1px solid #505050;
+            border-radius: 6px;
+            color: #ffffff;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 12px;
+        }
+
+        .api-key-input:focus {
+            outline: none;
+            border-color: #007acc;
+        }
+
+        .api-key-input[type="password"] {
+            letter-spacing: 2px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+            min-width: 60px;
+        }
+
+        .btn-toggle {
+            background-color: #505050;
+            color: #ffffff;
+        }
+
+        .btn-toggle:hover {
+            background-color: #606060;
+        }
+
+        .platform-description {
+            font-size: 12px;
+            color: #999999;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        .platform-description strong {
+            color: #cccccc;
+        }
+
+        .settings-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #404040;
+            text-align: center;
+        }
+
+        .security-note {
+            background-color: #2d3748;
+            border-left: 4px solid #007acc;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .security-note p {
+            margin: 0;
+            font-size: 13px;
+            color: #cccccc;
+            line-height: 1.5;
+        }
+
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(26, 26, 26, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-container">
+        <div class="settings-header">
+            <h1>Settings</h1>
+            <p>Configure API keys for AI platforms</p>
+        </div>
+
+        <div class="security-note">
+            <p><strong>Security:</strong> API keys are encrypted and stored locally on your device. They are never transmitted over the internet except when you use them to make API calls to the respective platforms.</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">API Keys</h2>
+            
+            <div class="api-key-item">
+                <div class="api-key-header">
+                    <span class="platform-name">OpenAI ChatGPT</span>
+                    <span class="platform-status" id="status-ChatGPT">Not configured</span>
+                </div>
+                <div class="api-key-input-group">
+                    <input type="password" class="api-key-input" id="key-ChatGPT" placeholder="sk-..." data-platform="ChatGPT">
+                    <button class="btn btn-small btn-toggle" onclick="toggleVisibility('ChatGPT')">Show</button>
+                    <button class="btn btn-small btn-success" onclick="saveApiKey('ChatGPT')">Save</button>
+                    <button class="btn btn-small btn-danger" onclick="deleteApiKey('ChatGPT')">Delete</button>
+                </div>
+                <div class="platform-description">
+                    <strong>How to get:</strong> Visit <code>platform.openai.com/api-keys</code> to generate an API key for ChatGPT access.
+                </div>
+            </div>
+
+            <div class="api-key-item">
+                <div class="api-key-header">
+                    <span class="platform-name">Google Gemini</span>
+                    <span class="platform-status" id="status-Gemini">Not configured</span>
+                </div>
+                <div class="api-key-input-group">
+                    <input type="password" class="api-key-input" id="key-Gemini" placeholder="AIza..." data-platform="Gemini">
+                    <button class="btn btn-small btn-toggle" onclick="toggleVisibility('Gemini')">Show</button>
+                    <button class="btn btn-small btn-success" onclick="saveApiKey('Gemini')">Save</button>
+                    <button class="btn btn-small btn-danger" onclick="deleteApiKey('Gemini')">Delete</button>
+                </div>
+                <div class="platform-description">
+                    <strong>How to get:</strong> Visit <code>makersuite.google.com/app/apikey</code> to generate an API key for Gemini access.
+                </div>
+            </div>
+
+            <div class="api-key-item">
+                <div class="api-key-header">
+                    <span class="platform-name">Anthropic Claude</span>
+                    <span class="platform-status" id="status-Claude">Not configured</span>
+                </div>
+                <div class="api-key-input-group">
+                    <input type="password" class="api-key-input" id="key-Claude" placeholder="sk-ant-..." data-platform="Claude">
+                    <button class="btn btn-small btn-toggle" onclick="toggleVisibility('Claude')">Show</button>
+                    <button class="btn btn-small btn-success" onclick="saveApiKey('Claude')">Save</button>
+                    <button class="btn btn-small btn-danger" onclick="deleteApiKey('Claude')">Delete</button>
+                </div>
+                <div class="platform-description">
+                    <strong>How to get:</strong> Visit <code>console.anthropic.com/settings/keys</code> to generate an API key for Claude access.
+                </div>
+            </div>
+
+            <div class="api-key-item">
+                <div class="api-key-header">
+                    <span class="platform-name">Other Platform</span>
+                    <span class="platform-status" id="status-Other">Not configured</span>
+                </div>
+                <div class="api-key-input-group">
+                    <input type="password" class="api-key-input" id="key-Other" placeholder="Enter API key..." data-platform="Other">
+                    <button class="btn btn-small btn-toggle" onclick="toggleVisibility('Other')">Show</button>
+                    <button class="btn btn-small btn-success" onclick="saveApiKey('Other')">Save</button>
+                    <button class="btn btn-small btn-danger" onclick="deleteApiKey('Other')">Delete</button>
+                </div>
+                <div class="platform-description">
+                    <strong>Generic:</strong> Store API keys for other AI platforms or custom integrations.
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-footer">
+            <button class="btn btn-primary" onclick="window.close()">Close Settings</button>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>

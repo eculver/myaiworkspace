@@ -1,0 +1,43 @@
+{
+  "name": "ai-conversation-manager",
+  "version": "1.0.0",
+  "description": "Desktop app for managing AI conversation history from ChatGPT, Gemini, Claude, etc.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "dist": "electron-builder --publish=never"
+  },
+  "keywords": ["electron", "ai", "conversations", "chatgpt", "gemini", "claude"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "sqlite3": "^5.1.6",
+    "node-machine-id": "^1.1.12"
+  },
+  "build": {
+    "appId": "com.yourcompany.ai-conversation-manager",
+    "productName": "AI Conversation Manager",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "node_modules/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
